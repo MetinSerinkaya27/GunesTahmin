@@ -1,0 +1,53 @@
+{% extends "temel.html" %}
+{% block baslik %}Doğruluk - GüneşTahmin{% endblock %}
+{% macro sayi(x, n) %}{{ ('%.' ~ n ~ 'f')|format(x)|replace('.', ',') }}{% endmacro %}
+{% block icerik %}
+<main class="orta">
+  <h1 class="sade">Tahminler ne kadar doğru?</h1>
+
+  <h2>Hangi model kullanılıyor?</h2>
+  <p class="aciklama">Dört yöntemi aynı verilerle denedik. Saatlik ortalama hatası (MAE) iki testte de en düşük olan
+    Random Forest'ı seçtik.</p>
+  <div class="tablo-kap">
+    <table>
+      <thead>
+        <tr><th rowspan="2">Model</th><th colspan="3">Aynı santral, son 7 gün</th><th colspan="3">Hiç görmediği santral</th></tr>
+        <tr><th>MAE</th><th>RMSE</th><th>Günlük hata</th><th>MAE</th><th>RMSE</th><th>Günlük hata</th></tr>
+      </thead>
+      <tbody>
+        {% for ad, s in sonuclar.items() %}
+        <tr {% if ad == 'Random Forest' %}class="secili"{% endif %}>
+          <td>{{ ad }}</td>
+          {% for t in ('test1', 'test2') %}
+          <td>{{ sayi(s[t].mae, 4) }}</td><td>{{ sayi(s[t].rmse, 4) }}</td><td>%{{ sayi(s[t].gunluk_hata, 1) }}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="not">MAE ve RMSE, 1 kWp panel için kW cinsindendir. Veri: Kaggle, Solar Power Generation (Hindistan, 2020).</p>
+
+  <h2>Manisa'daki gerçek bir santralle karşılaştırma</h2>
+  <p class="aciklama">Manisa Celal Bayar Üniversitesi Köprübaşı Meslek Yüksekokulu'nun çatısındaki 30 kWp'lik santralin
+    yayımlanmış ölçümleri ile bizim hesabımız:</p>
+  <figure>
+    <figcaption>Aylık üretim (kWh)</figcaption>
+    <div class="grafik"><canvas id="santral" role="img" aria-label="Ölçülen ve tahmin edilen aylık üretim"></canvas></div>
+    <p class="not">Ölçümler: Ates ve Singh, 2021. Aralık ve Ocak'taki fark, hava verisinin bu aylarda ışınımı fazla göstermesinden geliyor.</p>
+  </figure>
+
+  <h2>Hava tahmini ne kadar yanılıyor?</h2>
+  <p class="aciklama">Tahmin edilen gün uzaklaştıkça hata büyüyor. Ana sayfadaki aralıklar bu hatalara göre çiziliyor.</p>
+  <figure>
+    <figcaption>Günlük ışınım tahminindeki ortalama hata (%)</figcaption>
+    <div class="grafik kisa"><canvas id="hava" role="img" aria-label="Gün gün hava tahmini hatası"></canvas></div>
+    <p class="not">8 şehir, Aralık 2025 - Kasım 2026. Open-Meteo tahminleri uydu ölçümleriyle karşılaştırıldı.</p>
+  </figure>
+  <p class="dipnot"></p>
+</main>
+{% endblock %}
+{% block betik %}
+<script>const SANTRAL = {{ santral|tojson }}, HAVA = {{ hava|tojson }};</script>
+<script src="{{ url_for('static', filename='dogruluk.js') }}"></script>
+{% endblock %}

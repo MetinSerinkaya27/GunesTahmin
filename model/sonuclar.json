@@ -1,0 +1,76 @@
+{
+  "Doğrusal regresyon": {
+    "ayar": {},
+    "cv_mae": 0.0144,
+    "test1": {
+      "mae": 0.0204,
+      "rmse": 0.0253,
+      "r2": 0.987,
+      "gunluk_hata": 4.8
+    },
+    "test2": {
+      "mae": 0.02,
+      "rmse": 0.0266,
+      "r2": 0.989,
+      "gunluk_hata": 2.8
+    }
+  },
+  "Random Forest": {
+    "ayar": {
+      "max_depth": 6,
+      "min_samples_leaf": 3
+    },
+    "cv_mae": 0.0122,
+    "test1": {
+      "mae": 0.0147,
+      "rmse": 0.0197,
+      "r2": 0.992,
+      "gunluk_hata": 3.3
+    },
+    "test2": {
+      "mae": 0.0197,
+      "rmse": 0.0275,
+      "r2": 0.989,
+      "gunluk_hata": 3.0
+    }
+  },
+  "XGBoost": {
+    "ayar": {
+      "learning_rate": 0.03,
+      "max_depth": 3,
+      "n_estimators": 200
+    },
+    "cv_mae": 0.0123,
+    "test1": {
+      "mae": 0.0157,
+      "rmse": 0.0205,
+      "r2": 0.991,
+      "gunluk_hata": 3.8
+    },
+    "test2": {
+      "mae": 0.0209,
+      "rmse": 0.0291,
+      "r2": 0.987,
+      "gunluk_hata": 3.4
+    }
+  },
+  "LSTM": {
+    "ayar": {
+      "pencere": 6,
+      "birim": 32,
+      "tekrar": 5
+    },
+    "test1": {
+      "mae": 0.0157,
+      "rmse": 0.0197,
+      "r2": 0.992,
+      "gunluk_hata": 4.0
+    },
+    "test2": {
+      "mae": 0.02,
+      "rmse": 0.0267,
+      "r2": 0.989,
+      "gunluk_hata": 3.9
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{% extends "temel.html" %}
+{% block icerik %}
+<section class="secim">
+  <div class="orta">
+    <h1>Güneş paneliniz bu hafta ne kadar elektrik üretecek?</h1>
+    <form id="form" novalidate>
+      <div class="alan">
+        <label for="sehir">Şehir</label>
+        <select id="sehir">
+          {% for s in sehirler %}<option {% if s == 'Manisa' %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="alan">
+        <label for="guc">Panel gücü (kWp)</label>
+        <input id="guc" inputmode="decimal" autocomplete="off" value="5">
+      </div>
+      <button type="submit">Tahmini göster</button>
+    </form>
+    <p id="hata" class="hata" role="alert" hidden></p>
+    <p class="ipucu">Panel gücü, kurulum belgesinde kWp olarak yazar.</p>
+  </div>
+</section>
+
+<main class="orta" id="sonuc" hidden>
+  <h2 id="ozet"></h2>
+  <p id="ozet2" class="aciklama"></p>
+
+  <figure>
+    <figcaption>Günlük üretim tahmini (kWh)</figcaption>
+    <div class="grafik"><canvas id="gunluk" role="img" aria-label="7 günlük üretim tahmini grafiği"></canvas></div>
+    <p class="not">İnce çizgiler tahminin değişebileceği aralığı gösterir. Saatlik dağılımı görmek için bir güne tıklayın.</p>
+  </figure>
+
+  <figure>
+    <figcaption id="saatlik-baslik"></figcaption>
+    <div class="grafik kisa"><canvas id="saatlik" role="img" aria-label="Seçilen günün saatlik üretim grafiği"></canvas></div>
+    <p class="not" id="oneri"></p>
+  </figure>
+
+  <h3>Gün gün liste</h3>
+  <div class="tablo-kap">
+    <table>
+      <thead><tr><th>Gün</th><th>Tahmin (kWh)</th><th>Aralık (kWh)</th><th>Bulut</th><th>En yüksek sıcaklık</th></tr></thead>
+      <tbody id="tablo"></tbody>
+    </table>
+  </div>
+  <p class="not">Bulut oranı ince ve yüksek bulutları da sayar. Bu yüzden bulutlu görünen bir günde de üretim yüksek olabilir.</p>
+  <p class="dipnot">Hesapta panelin güneye baktığı, 30 derece eğimli ve gölgesiz olduğu kabul edilir.
+    Hava durumu verisi: <a href="https://open-meteo.com/">Open-Meteo.com</a>. Son güncelleme: <span id="alindi"></span></p>
+</main>
+{% endblock %}
+{% block betik %}<script src="{{ url_for('static', filename='uygulama.js') }}"></script>{% endblock %}

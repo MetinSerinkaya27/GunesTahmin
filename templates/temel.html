@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block baslik %}GüneşTahmin{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='ikon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='stil.css') }}">
+</head>
+<body>
+  <header class="ust">
+    <a class="logo" href="{{ url_for('anasayfa') }}">GüneşTahmin</a>
+    <nav>
+      <a href="{{ url_for('anasayfa') }}" {% if request.path == '/' %}aria-current="page"{% endif %}>Tahmin</a>
+      <a href="{{ url_for('dogruluk') }}" {% if request.path == '/dogruluk' %}aria-current="page"{% endif %}>Doğruluk</a>
+    </nav>
+  </header>
+  {% block icerik %}{% endblock %}
+  <script src="{{ url_for('static', filename='chart.umd.min.js') }}"></script>
+  {% block betik %}{% endblock %}
+</body>
+</html>

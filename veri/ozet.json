@@ -1,0 +1,20 @@
+{
+  "santral_1": {
+    "ham_satir": 68778,
+    "havasi_eksik": 4,
+    "arizali": 91,
+    "hesaplanan_guc": 1500.5,
+    "kalan_satir": 68683,
+    "saat": 787,
+    "gunduz_saati": 424
+  },
+  "santral_2": {
+    "ham_satir": 67698,
+    "havasi_eksik": 0,
+    "arizali": 4694,
+    "hesaplanan_guc": 1507.3,
+    "kalan_satir": 63004,
+    "saat": 810,
+    "gunduz_saati": 428
+  }
+}
